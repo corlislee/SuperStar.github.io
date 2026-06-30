@@ -1,123 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Work Journey as a Trainer</title>
+
+<style>
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:Arial, Helvetica, sans-serif;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
 }
 
 body{
-    background:#f4f6f9;
+    background:#f4f7fb;
     color:#333;
     line-height:1.7;
 }
 
-.container{
-    width:90%;
-    max-width:1100px;
-    margin:auto;
-    padding:60px 0;
-}
-
+/* Header */
 header{
-    background:linear-gradient(135deg,#1d3557,#457b9d);
+    background:linear-gradient(135deg,#004e92,#000428);
     color:white;
     text-align:center;
-    padding:80px 20px;
+    padding:90px 20px;
 }
 
 header h1{
-    font-size:48px;
+    font-size:3rem;
     margin-bottom:15px;
 }
 
 header p{
-    font-size:20px;
+    font-size:1.2rem;
+    opacity:.9;
 }
 
+/* Navigation */
 nav{
-    background:#0d1b2a;
+    background:#083358;
     display:flex;
     justify-content:center;
-    gap:30px;
+    gap:35px;
     padding:15px;
     position:sticky;
     top:0;
+    z-index:999;
 }
 
 nav a{
     color:white;
     text-decoration:none;
+    font-weight:bold;
     transition:.3s;
 }
 
 nav a:hover{
-    color:#ffd166;
+    color:#ffd369;
 }
 
+/* Hero */
 .hero{
-    background:url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80");
+    height:500px;
+    background:
+        linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+        url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80");
     background-size:cover;
     background-position:center;
-    height:500px;
-
     display:flex;
-    align-items:center;
     justify-content:center;
+    align-items:center;
 }
 
-.hero-text{
-    background:rgba(0,0,0,.6);
+.hero-content{
     color:white;
-    padding:40px;
-    border-radius:10px;
     text-align:center;
+    padding:20px;
 }
 
-.hero h2{
-    font-size:42px;
+.hero-content h2{
+    font-size:3rem;
+    margin-bottom:20px;
 }
 
-.hero p{
-    margin:20px 0;
+.hero-content p{
+    font-size:1.2rem;
+    max-width:700px;
+    margin:auto;
+    margin-bottom:30px;
 }
 
 button{
-    padding:12px 28px;
+    background:#ffd369;
+    color:#222;
     border:none;
-    background:#ffd166;
-    cursor:pointer;
-    font-size:16px;
+    padding:15px 35px;
+    font-size:17px;
     border-radius:30px;
+    cursor:pointer;
+    transition:.3s;
 }
 
 button:hover{
     background:white;
+    transform:scale(1.05);
+}
+
+/* Sections */
+.container{
+    width:90%;
+    max-width:1100px;
+    margin:auto;
+    padding:70px 0;
 }
 
 h2{
     text-align:center;
+    color:#004e92;
     margin-bottom:40px;
-    color:#1d3557;
+    font-size:2rem;
 }
 
 .card{
     background:white;
     padding:30px;
-    border-radius:10px;
-    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
 }
 
+/* Timeline */
+
 .timeline{
-    border-left:4px solid #457b9d;
-    padding-left:30px;
+    border-left:4px solid #0077cc;
+    padding-left:35px;
 }
 
 .timeline-item{
-    margin-bottom:35px;
+    position:relative;
+    margin-bottom:40px;
+}
+
+.timeline-item::before{
+    content:"";
+    position:absolute;
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:#0077cc;
+    left:-45px;
+    top:5px;
 }
 
 .timeline-item h3{
-    color:#1d3557;
+    color:#004e92;
+    margin-bottom:8px;
 }
 
 .timeline-item span{
@@ -125,25 +166,30 @@ h2{
     font-size:14px;
 }
 
+/* Skills */
+
 .skills{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
     gap:20px;
 }
 
 .skill{
-    background:#457b9d;
+    background:#0077cc;
     color:white;
-    text-align:center;
     padding:20px;
-    border-radius:8px;
+    text-align:center;
+    border-radius:10px;
     transition:.3s;
+    font-weight:bold;
 }
 
 .skill:hover{
+    background:#004e92;
     transform:translateY(-8px);
-    background:#1d3557;
 }
+
+/* Achievement */
 
 .cards{
     display:grid;
@@ -156,57 +202,256 @@ h2{
 }
 
 .cards h3{
-    font-size:42px;
-    color:#457b9d;
+    font-size:3rem;
+    color:#0077cc;
 }
+
+/* Gallery */
 
 .gallery{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
     gap:20px;
 }
 
-.photo{
+.gallery div{
+    background:#dceeff;
     height:220px;
-    background:#d9e8f5;
     display:flex;
     align-items:center;
     justify-content:center;
-    border-radius:10px;
-    font-size:22px;
-    color:#1d3557;
+    border-radius:12px;
+    font-size:20px;
+    font-weight:bold;
+    color:#004e92;
     transition:.3s;
 }
 
-.photo:hover{
-    background:#457b9d;
+.gallery div:hover{
+    background:#0077cc;
     color:white;
     transform:scale(1.05);
 }
 
-footer{
-    background:#1d3557;
+/* Quote */
+
+.quote{
+    background:linear-gradient(135deg,#004e92,#0077cc);
     color:white;
     text-align:center;
-    padding:50px 20px;
+    padding:60px;
+    border-radius:15px;
+}
+
+.quote h3{
+    font-size:2rem;
+    margin-bottom:20px;
+}
+
+/* Footer */
+
+footer{
+    background:#083358;
+    color:white;
+    text-align:center;
+    padding:40px;
 }
 
 footer p{
-    margin:10px 0;
+    margin:10px;
 }
 
 @media(max-width:768px){
 
 header h1{
-    font-size:34px;
+    font-size:2.2rem;
 }
 
-.hero h2{
-    font-size:30px;
+.hero-content h2{
+    font-size:2rem;
 }
 
 nav{
     flex-wrap:wrap;
+    gap:15px;
 }
 
 }
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>🎓 My Work Journey as a Trainer</h1>
+<p>Empowering People • Inspiring Growth • Building Future Leaders</p>
+</header>
+
+<nav>
+<a href="#about">About</a>
+<a href="#journey">Journey</a>
+<a href="#skills">Skills</a>
+<a href="#achievements">Achievements</a>
+<a href="#gallery">Gallery</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section class="hero">
+<div class="hero-content">
+<h2>Sharing Knowledge, Creating Impact</h2>
+<p>
+A trainer's greatest achievement isn't just delivering knowledge—
+it's inspiring people to learn, grow, and achieve their full potential.
+</p>
+
+<button onclick="document.getElementById('about').scrollIntoView();">
+Explore My Journey
+</button>
+
+</div>
+</section>
+
+<section id="about" class="container">
+
+<h2>About Me</h2>
+
+<div class="card">
+<p>
+I am a dedicated trainer with a passion for developing people through engaging learning experiences. Throughout my career, I have facilitated onboarding programs, customer service training, leadership workshops, operational excellence sessions, and coaching initiatives. I believe that learning should be practical, interactive, and inspiring.
+</p>
+</div>
+
+</section>
+
+<section id="journey" class="container">
+
+<h2>Career Journey</h2>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<h3>Training Coordinator</h3>
+<span>2018 – 2020</span>
+<p>
+Supported onboarding programs, prepared training materials, coordinated schedules, and maintained training documentation.
+</p>
+</div>
+
+<div class="timeline-item">
+<h3>Corporate Trainer</h3>
+<span>2020 – 2023</span>
+<p>
+Delivered classroom and virtual training on customer service, communication, system usage, and operational procedures.
+</p>
+</div>
+
+<div class="timeline-item">
+<h3>Senior Trainer</h3>
+<span>2023 – Present</span>
+<p>
+Designed learning strategies, mentored trainers, developed training content, and drove employee performance improvement.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="skills" class="container">
+
+<h2>Core Competencies</h2>
+
+<div class="skills">
+
+<div class="skill">🎤 Presentation Skills</div>
+
+<div class="skill">👥 Facilitation</div>
+
+<div class="skill">🤝 Coaching & Mentoring</div>
+
+<div class="skill">📚 Learning Design</div>
+
+<div class="skill">💡 Leadership Development</div>
+
+<div class="skill">📈 Performance Coaching</div>
+
+<div class="skill">💬 Communication</div>
+
+<div class="skill">💻 Microsoft Office</div>
+
+</div>
+
+</section>
+
+<section id="achievements" class="container">
+
+<h2>Achievements</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>500+</h3>
+<p>Training Sessions Delivered</p>
+</div>
+
+<div class="card">
+<h3>3,000+</h3>
+<p>Employees Trained</p>
+</div>
+
+<div class="card">
+<h3>95%</h3>
+<p>Average Training Satisfaction</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="gallery" class="container">
+
+<h2>Training Highlights</h2>
+
+<div class="gallery">
+
+<div>🎓 Classroom Training</div>
+
+<div>💻 Virtual Training</div>
+
+<div>🤝 Coaching Session</div>
+
+<div>🏆 Team Workshop</div>
+
+</div>
+
+</section>
+
+<section class="container">
+
+<div class="quote">
+
+<h3>"Learning never exhausts the mind."</h3>
+
+<p>
+Every learner has the potential to grow. My mission is to inspire continuous learning, develop capability, and create lasting impact through effective training.
+</p>
+
+</div>
+
+</section>
+
+<footer id="contact">
+
+<h2 style="color:white;">Let's Connect</h2>
+
+<p>📧 yourname@email.com</p>
+
+<p>🌐 linkedin.com/in/yourprofile</p>
+
+<p>© 2026 My Work Journey as a Trainer</p>
+
+</footer>
+<elevenlabs-convai agent-id="agent_1501kwbqagmje788xn7a8ecfy7yr"></elevenlabs-convai><script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+</body>
+</html>
